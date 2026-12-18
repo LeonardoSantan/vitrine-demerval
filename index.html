@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine Demerval Lobão</title>
+<meta name="claude:search" content="Vitrine local de pequenos negócios de Demerval Lobão: comércios, produtores e artesãos com busca, filtro por categoria e botão para chamar no WhatsApp. Página amarela com toldos listrados, cartões de negócios e um formulário para cadastrar um empreendimento. Também chamado de guia comercial, catálogo local ou diretório de negócios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16130d);--ink:light-dark(#1d1a14,#f4efe4);--mute:light-dark(#5d564a,#b9b0a0);
+--sun:light-dark(#ffc21a,#2b2310);--sunink:light-dark(#1d1a14,#ffd35c);
+--clay:light-dark(#b8431f,#ff8a5c);--zap:light-dark(#0f6b3a,#3ccf7e);--zapbg:light-dark(#0f6b3a,#1f7a48);
+--card:light-dark(#ffffff,#211c14);--line:light-dark(#e7e0d2,#3a3226);--chip:light-dark(#fff4d1,#2b2416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sun);color:var(--sunink);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+header h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+header p{font-size:17px;max-width:34em;margin:10px 0 0}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-weight:700}
+.stats b{font-family:"Baloo 2",sans-serif;font-size:30px;display:block;line-height:1}
+.art{width:100%;height:auto;display:block}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px}
+.q{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;width:100%}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+#busca{flex:1 1 260px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
+.chips button{flex:none}
+button,.btn{font:inherit;font-weight:700;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--chip);color:var(--ink);padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button small{font-weight:400;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.cat{font-size:14px;font-weight:700;color:var(--clay)}
+.card h3{font-size:24px}
+.card p{margin:0}
+.meta{font-size:15px;color:var(--mute);display:grid;gap:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;background:var(--chip);border-radius:999px;padding:3px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.zap{background:var(--zapbg);border-color:var(--zapbg);color:#fff}
+.zap svg{width:20px;height:20px;fill:currentColor}
+.ghost{background:transparent}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+#cadastro{background:var(--zap);color:#fff}
+:root[data-theme=dark] #cadastro,:root:not([data-theme]) #cadastro{}
+#cadastro h2{font-size:clamp(32px,5vw,48px)}
+.cad{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.cad p{font-size:17px;max-width:30em}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--card);color:var(--ink);padding:20px;border-radius:18px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.full{grid-column:1/-1}
+.out{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px;font-size:15px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.top,.cad{grid-template-columns:minmax(0,1fr)}.art{max-height:180px}form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #cadastro{background:#0d3a22}}
+:root[data-theme=dark] #cadastro{background:#0d3a22}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Vitrine Demerval Lobão</h1>
+   <p>Encontre quem vende, produz e presta serviço aqui na cidade, e chame direto no WhatsApp.</p>
+   <div class="stats" id="stats"></div>
+  </div>
+  <svg class="art" viewBox="0 0 520 260" role="img" aria-label="Fachadas de pequenas lojas com toldos listrados e uma carnaubeira">
+   <defs>
+    <pattern id="st1" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#b8431f"/><rect x="14" width="14" height="10" fill="#fff6e0"/></pattern>
+    <pattern id="st2" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#0f6b3a"/><rect x="14" width="14" height="10" fill="#fff6e0"/></pattern>
+    <pattern id="st3" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#1d5fa8"/><rect x="14" width="14" height="10" fill="#fff6e0"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd35c" stop-opacity="0"/><stop offset="1" stop-color="#ffe9a8" stop-opacity=".7"/></linearGradient>
+   </defs>
+   <rect width="520" height="260" fill="url(#sky)"/>
+   <circle cx="430" cy="62" r="38" fill="#fff1b8"/>
+   <!-- carnaubeira -->
+   <path d="M470 250 C468 200 466 160 462 120" stroke="#6b4a2b" stroke-width="7" fill="none"/>
+   <g fill="#2f7a3d">
+    <path d="M462 120 C440 98 412 100 396 112 C420 108 440 112 462 122Z"/>
+    <path d="M462 120 C486 96 512 100 520 112 C500 108 482 114 462 122Z"/>
+    <path d="M462 120 C452 92 456 72 470 60 C466 80 466 100 464 120Z"/>
+    <path d="M462 120 C440 112 420 126 410 146 C428 132 446 126 462 124Z"/>
+    <path d="M462 120 C484 116 502 130 510 150 C492 136 476 128 462 124Z"/>
+   </g>
+   <!-- loja 1 -->
+   <rect x="20" y="100" width="130" height="150" fill="#f4a3a0"/>
+   <rect x="20" y="100" width="130" height="14" fill="#d9837f"/>
+   <path d="M12 118 H158 L150 150 H20Z" fill="url(#st1)"/>
+   <path d="M20 150 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 18 0 q9 10 22 0Z" fill="#b8431f"/>
+   <rect x="34" y="172" width="44" height="78" fill="#6b4a2b"/><rect x="88" y="172" width="50" height="42" fill="#cfe8f2"/><rect x="88" y="172" width="50" height="42" fill="none" stroke="#fff" stroke-width="4"/>
+   <!-- loja 2 -->
+   <rect x="156" y="80" width="140" height="170" fill="#9fd3b0"/>
+   <rect x="156" y="80" width="140" height="16" fill="#7fbb93"/>
+   <path d="M148 100 H304 L296 134 H156Z" fill="url(#st2)"/>
+   <path d="M156 134 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0Z" fill="#0f6b3a"/>
+   <rect x="170" y="160" width="56" height="44" fill="#cfe8f2"/><rect x="170" y="160" width="56" height="44" fill="none" stroke="#fff" stroke-width="4"/>
+   <rect x="238" y="160" width="44" height="90" fill="#3e2c1a"/>
+   <!-- caixas de frutas -->
+   <rect x="166" y="224" width="62" height="26" fill="#c98a4b"/><circle cx="180" cy="222" r="7" fill="#e8492b"/><circle cx="196" cy="221" r="7" fill="#f7a823"/><circle cx="212" cy="222" r="7" fill="#7cb342"/>
+   <!-- loja 3 -->
+   <rect x="302" y="112" width="120" height="138" fill="#a8c4ec"/>
+   <rect x="302" y="112" width="120" height="12" fill="#86a6d4"/>
+   <path d="M294 128 H430 L422 156 H302Z" fill="url(#st3)"/>
+   <path d="M302 156 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0Z" fill="#1d5fa8"/>
+   <rect x="316" y="176" width="40" height="74" fill="#3e2c1a"/><rect x="366" y="176" width="44" height="40" fill="#cfe8f2"/><rect x="366" y="176" width="44" height="40" fill="none" stroke="#fff" stroke-width="4"/>
+   <rect x="0" y="248" width="520" height="12" fill="#c98a4b"/>
+  </svg>
+ </div>
+</header>
+
+<div class="find band" style="padding-block:14px">
+ <div class="wrap">
+  <div class="q">
+   <input id="busca" type="search" placeholder="Buscar: pão, conserto, artesanato, entrega…" aria-label="Buscar negócios">
+   <select id="ordem" aria-label="Ordenar" style="flex:0 1 200px">
+    <option value="az">Nome (A–Z)</option>
+    <option value="cat">Categoria</option>
+   </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+ </div>
+</div>
+
+<main class="band">
+ <div class="wrap">
+  <div class="grid" id="lista"></div>
+  <p class="note" id="aviso">Cadastros de exemplo, só para mostrar como a vitrine fica. Nomes e números são fictícios.</p>
+ </div>
+</main>
+
+<section id="cadastro" class="band">
+ <div class="wrap cad">
+  <div>
+   <h2>Tem um negócio na cidade? Apareça aqui.</h2>
+   <p>Preencha os dados e envie para a equipe pelo WhatsApp. O cadastro é gratuito e entra na vitrine depois de conferido.</p>
+  </div>
+  <form id="form">
+   <label class="full">Nome do negócio<input id="f-nome" required></label>
+   <label>Categoria<select id="f-cat"></select></label>
+   <label>WhatsApp (com DDD)<input id="f-wpp" inputmode="tel" placeholder="86 9 0000-0000" required></label>
+   <label class="full">O que vende ou oferece<textarea id="f-desc" rows="3" required></textarea></label>
+   <label>Endereço ou localidade<input id="f-end"></label>
+   <label>Horário<input id="f-hor" placeholder="Seg a sáb, 7h às 18h"></label>
+   <label>Instagram (opcional)<input id="f-insta" placeholder="@seunegocio"></label>
+   <label>Faz entrega?<select id="f-ent"><option>Não</option><option>Sim</option></select></label>
+   <div class="full acts">
+    <button type="submit" class="zap">Montar mensagem de cadastro</button>
+   </div>
+   <div class="full" id="saida" hidden>
+    <div class="out" id="msg"></div>
+    <div class="acts">
+     <button type="button" id="copiar">Copiar mensagem</button>
+     <a class="btn zap" id="enviar" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    </div>
+   </div>
+  </form>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Vitrine feita no projeto Diagnóstico e Potencialidades para o Desenvolvimento Local. Viu um dado errado? Fale com a equipe pelo formulário acima.</div></footer>
+
+<script>
+{
+/* ========= CONFIGURAÇÃO =========
+   PLANILHA: link CSV de uma Planilha Google publicada (Arquivo > Compartilhar > Publicar na web > CSV).
+   Com o link preenchido, a vitrine lê os negócios da planilha (funciona quando a página está
+   hospedada fora do claude.ai, ex.: GitHub Pages ou Netlify). Vazio = usa a lista NEGOCIOS abaixo.
+   EQUIPE_WPP: número da equipe que recebe os cadastros, só dígitos com DDD (ex.: 86999990000). */
+const PLANILHA = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQBK225RO9c_KqIhdx6EC_9t5Tkbwe4Up2RuroSOPDuBe359DnffZXBjONSUQxOfwfzRYGUqNw0i4Qe/pub?gid=0&single=true&output=csv';
+const EQUIPE_WPP = '';
+
+/* Colunas: nome, categoria, descricao, produtos (separados por ;), whatsapp, instagram, endereco, horario, entrega (sim/não) */
+let NEGOCIOS = [
+ {nome:'Padaria Pão Quente',categoria:'Alimentação',descricao:'Pão francês saindo toda manhã, bolos e salgados por encomenda.',produtos:'pão;bolo;salgado;encomenda',whatsapp:'86900000001',instagram:'',endereco:'Centro',horario:'Todos os dias, 5h às 20h',entrega:'sim'},
+ {nome:'Horta Boa Esperança',categoria:'Agricultura familiar',descricao:'Verduras e hortaliças sem agrotóxico, colhidas no dia.',produtos:'alface;coentro;cebolinha;cheiro-verde;macaxeira',whatsapp:'86900000002',instagram:'',endereco:'Zona rural',horario:'Entregas terça e sexta',entrega:'sim'},
+ {nome:'Artes em Palha de Carnaúba',categoria:'Artesanato',descricao:'Bolsas, chapéus, cestos e peças de decoração feitas à mão.',produtos:'bolsa;chapéu;cesto;decoração;presente',whatsapp:'86900000003',instagram:'artesempalha.exemplo',endereco:'Zona rural',horario:'Sob encomenda',entrega:'não'},
+ {nome:'Mercearia Central',categoria:'Mercearia',descricao:'Gêneros alimentícios, produtos de limpeza e gás de cozinha.',produtos:'cesta básica;gás;limpeza;bebidas',whatsapp:'86900000004',instagram:'',endereco:'Centro',horario:'Seg a sáb, 6h às 19h',entrega:'sim'},
+ {nome:'Salão Beleza Pura',categoria:'Beleza',descricao:'Corte, escova, manicure e design de sobrancelha.',produtos:'cabelo;unha;sobrancelha;maquiagem',whatsapp:'86900000005',instagram:'belezapura.exemplo',endereco:'Centro',horario:'Ter a sáb, 8h às 18h',entrega:'não'},
+ {nome:'Bicicletaria do Bairro',categoria:'Serviços',descricao:'Conserto de bicicletas, troca de pneus e peças.',produtos:'conserto;pneu;peças;bicicleta',whatsapp:'86900000006',instagram:'',endereco:'Centro',horario:'Seg a sex, 7h às 17h',entrega:'não'},
+ {nome:'Doces Sabor do Piauí',categoria:'Alimentação',descricao:'Doce de caju, cajuína artesanal e doces de leite caseiros.',produtos:'doce de caju;cajuína;doce de leite;encomenda',whatsapp:'86900000007',instagram:'saborpiaui.exemplo',endereco:'Centro',horario:'Encomendas pelo WhatsApp',entrega:'sim'},
+ {nome:'Costura & Ajustes',categoria:'Moda e costura',descricao:'Ajustes, barras, consertos e roupas sob medida.',produtos:'ajuste;barra;fardamento;sob medida',whatsapp:'86900000008',instagram:'',endereco:'Centro',horario:'Seg a sex, 8h às 17h',entrega:'não'}
+];
+
+const CATS = ['Alimentação','Mercearia','Agricultura familiar','Artesanato','Beleza','Moda e costura','Serviços','Construção','Outros'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const dig = s => String(s ?? '').replace(/\D/g,'');
+const wa = (n, txt) => { let d = dig(n); if (d && !d.startsWith('55')) d = '55' + d; return 'https://wa.me/' + d + (txt ? '?text=' + encodeURIComponent(txt) : ''); };
+const fone = n => { const d = dig(n).replace(/^55/,''); return d.length === 11 ? `(${d.slice(0,2)}) ${d[2]} ${d.slice(3,7)}-${d.slice(7)}` : d; };
+const ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>';
+
+let cat = 'Todas', estado = '';
+try { cat = localStorage.getItem('vitrine-cat') || 'Todas'; } catch(e) {}
+
+function lista() {
+ const q = norm($('busca').value).trim();
+ let r = NEGOCIOS.filter(n => (cat === 'Todas' || n.categoria === cat) &&
+  (!q || norm([n.nome,n.categoria,n.descricao,n.produtos,n.endereco,n.entrega==='sim'?'entrega':''].join(' ')).includes(q)));
+ r.sort($('ordem').value === 'cat' ? (a,b) => a.categoria.localeCompare(b.categoria) || a.nome.localeCompare(b.nome) : (a,b) => a.nome.localeCompare(b.nome));
+ return r;
+}
+
+function chips() {
+ const usadas = ['Todas', ...CATS.filter(c => NEGOCIOS.some(n => n.categoria === c)), ...[...new Set(NEGOCIOS.map(n => n.categoria))].filter(c => !CATS.includes(c))];
+ if (!usadas.includes(cat)) cat = 'Todas';
+ $('chips').innerHTML = usadas.map(c => {
+  const k = c === 'Todas' ? NEGOCIOS.length : NEGOCIOS.filter(n => n.categoria === c).length;
+  return `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)} <small>${k}</small></button>`;
+ }).join('');
+}
+
+function render() {
+ const r = lista();
+ $('lista').innerHTML = r.length ? r.map(n => {
+  const ola = `Olá! Vi o ${n.nome} na Vitrine Demerval Lobão e queria saber mais.`;
+  const tags = String(n.produtos || '').split(';').map(t => t.trim()).filter(Boolean);
+  const insta = String(n.instagram || '').replace(/^@/,'').trim();
+  return `<article class="card">
+   <div class="cat">${esc(n.categoria)}${n.entrega === 'sim' ? ' · Faz entrega' : ''}</div>
+   <h3>${esc(n.nome)}</h3>
+   <p>${esc(n.descricao)}</p>
+   ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+   <div class="meta">${n.endereco ? `<span>${esc(n.endereco)}</span>` : ''}${n.horario ? `<span>${esc(n.horario)}</span>` : ''}${n.whatsapp ? `<span>${esc(fone(n.whatsapp))}</span>` : ''}</div>
+   <div class="acts">
+    ${n.whatsapp ? `<a class="btn zap" href="${esc(wa(n.whatsapp, ola))}" target="_blank" rel="noopener">${ZAP} Chamar no WhatsApp</a>` : ''}
+    ${insta ? `<a class="btn ghost" href="https://instagram.com/${esc(encodeURIComponent(insta))}" target="_blank" rel="noopener">Instagram</a>` : ''}
+    ${n.endereco ? `<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${esc(encodeURIComponent(n.nome + ', ' + n.endereco + ', Demerval Lobão - PI'))}" target="_blank" rel="noopener">Mapa</a>` : ''}
+   </div>
+  </article>`;
+ }).join('') : `<div class="empty">${estado || 'Nenhum negócio encontrado. Tente outra palavra ou a categoria “Todas”.'}</div>`;
+ const cs = new Set(NEGOCIOS.map(n => n.categoria)).size, ent = NEGOCIOS.filter(n => n.entrega === 'sim').length;
+ $('stats').innerHTML = `<span><b>${NEGOCIOS.length}</b>negócios</span><span><b>${cs}</b>categorias</span><span><b>${ent}</b>fazem entrega</span>`;
+}
+
+function csv(t) {
+ const rows = []; let row = [], f = '', q = false;
+ for (let i = 0; i < t.length; i++) {
+  const c = t[i];
+  if (q) { if (c === '"' && t[i+1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+  else if (c === '"') q = true;
+  else if (c === ',') { row.push(f); f = ''; }
+  else if (c === '\n' || c === '\r') { if (c === '\r' && t[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+  else f += c;
+ }
+ if (f || row.length) { row.push(f); rows.push(row); }
+ const h = rows.shift().map(x => norm(x).trim());
+ return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(h.map((k,i) => [k, (r[i] || '').trim()])))
+  .map(n => ({...n, entrega: norm(n.entrega).startsWith('s') ? 'sim' : 'não'})).filter(n => n.nome);
+}
+
+function tudo() { chips(); render(); }
+
+$('chips').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ cat = b.dataset.c; try { localStorage.setItem('vitrine-cat', cat); } catch(e) {}
+ tudo();
+});
+$('busca').addEventListener('input', render);
+$('ordem').addEventListener('change', render);
+
+$('f-cat').innerHTML = CATS.map(c => `<option>${esc(c)}</option>`).join('');
+let texto = '';
+$('form').addEventListener('submit', e => {
+ e.preventDefault();
+ const v = id => $(id).value.trim();
+ texto = `Cadastro na Vitrine Demerval Lobão\n\nNome: ${v('f-nome')}\nCategoria: ${v('f-cat')}\nWhatsApp: ${v('f-wpp')}\nO que oferece: ${v('f-desc')}\nEndereço: ${v('f-end') || '-'}\nHorário: ${v('f-hor') || '-'}\nInstagram: ${v('f-insta') || '-'}\nFaz entrega: ${v('f-ent')}`;
+ $('msg').textContent = texto;
+ $('saida').hidden = false;
+ const en = $('enviar');
+ if (EQUIPE_WPP) { en.href = wa(EQUIPE_WPP, texto); en.hidden = false; } else en.hidden = true;
+});
+$('copiar').addEventListener('click', async () => {
+ try { await navigator.clipboard.writeText(texto); $('copiar').textContent = 'Copiada!'; }
+ catch(e) { $('copiar').textContent = 'Selecione o texto e copie'; }
+ setTimeout(() => $('copiar').textContent = 'Copiar mensagem', 2500);
+});
+
+addEventListener('claude:export', e => e.detail.setRows('#lista', NEGOCIOS.map(n => ({
+ Nome:n.nome, Categoria:n.categoria, Descrição:n.descricao, Produtos:n.produtos, WhatsApp:fone(n.whatsapp),
+ Link:n.whatsapp ? wa(n.whatsapp) : '', Instagram:n.instagram, Endereço:n.endereco, Horário:n.horario, Entrega:n.entrega}))));
+
+if (PLANILHA) {
+ NEGOCIOS = []; estado = 'Carregando os negócios…'; $('aviso').hidden = true;
+ tudo();
+ fetch(PLANILHA, {cache: 'no-store'}).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+  NEGOCIOS = csv(t); estado = NEGOCIOS.length ? '' : 'Ainda não há negócios cadastrados.'; tudo();
+ }).catch(() => { estado = 'Não foi possível carregar a lista agora. Verifique a internet e recarregue a página.'; tudo(); });
+} else tudo();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
